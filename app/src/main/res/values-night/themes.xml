@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Warm-dark (plum night) window/splash to match the dark scheme. -->
+    <style name="Theme.EduNova" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#1B1626</item>
+        <item name="android:statusBarColor">#1B1626</item>
+        <item name="android:navigationBarColor">#1B1626</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

@@ -56,13 +56,52 @@ app/src/main/java/com/edunova/
 │   ├── EduNovaRepository.kt # XP/streak/badge event wiring
 │   ├── SecureKeyStore.kt    # AndroidKeyStore AES-GCM for user's API key
 │   └── TutorService.kt      # offline FAQ + optional Groq
-└── ui/                      # Compose screens + ViewModel
+└── ui/                      # Compose screens, ViewModel + design system
+    ├── Theme.kt             # palette, typography (Fredoka/Nunito), shapes
+    ├── DesignComponents.kt  # chunky components, XP ring, badge shelf, chart
+    ├── SubjectArt.kt        # subject colours + Canvas illustrations
+    └── Celebration.kt       # Lottie celebration + Canvas confetti
 ```
 
 Removed from the 2025 version: nested duplicate project copy, Firebase
 (Auth/Firestore/Storage/Functions), Hilt/kapt, ARCore, CameraX, TensorFlow
 Lite, ML Kit, Gemini SDK, and the committed `google-services.json`
 (now git-ignored). Everything removed was unused or placeholder.
+
+## Design
+
+"Warm chunky learning" — a playful but premium design system built for
+students, with zero emoji anywhere in the UI.
+
+- **Palette** — warm cream paper, deep plum ink, indigo primary, coral and
+  amber accents. Dark mode is an intentional warm plum-night variant, not
+  grey-black.
+- **Shape language** — chunky 20–36dp radii, thick ink borders and hard
+  offset shadows. Buttons physically press down into their shadow.
+- **Typography** — Fredoka (display/headlines/numbers) + Nunito (body),
+  downloadable Google Fonts preloaded via the manifest, with automatic
+  platform-font fallback when Play services cannot serve them (the app is
+  offline-first, so first launch never depends on fonts downloading).
+- **Subject identity** — every subject has its own colour and a
+  hand-drawn Canvas illustration (Maths fraction pie and shapes, Science
+  flask and atom, English open book, Hindi diya, Social Science globe).
+  No network images; Coil is deliberately not used because all artwork is
+  drawn on-device.
+- **Motion** — XP level ring, flickering streak flame, animated counters,
+  segmented quiz progress, immediate answer feedback (green pop / red
+  shake + explanation), 3D-flip revision flashcards, leaderboard podium
+  with a drawn crown, badge shelf with ribbon medals, Canvas mastery
+  chart, and a Lottie star-burst + Canvas confetti celebration on quiz
+  results (hand-authored Lottie assets in `assets/lottie/`).
+- **Components** — `ui/Theme.kt` (tokens), `ui/DesignComponents.kt`
+  (ChunkyButton/Card/Chip, XpRing, StreakFlame, BadgeShelf,
+  ProgressChart, EmptyState, AnimatedCounter), `ui/SubjectArt.kt`
+  (subject palettes + Canvas art), `ui/Celebration.kt` (Lottie +
+  confetti). Icons are Material Icons Extended throughout.
+- **Libraries added for the redesign** — `lottie-compose 6.6.0` and
+  `androidx.compose.ui:ui-text-google-fonts` (BOM-managed). Haze (glass
+  blur) was evaluated and skipped: translucent chunky bars give the same
+  feel without the API risk on Compose 1.7.
 
 ## Toolchain
 
